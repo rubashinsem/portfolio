@@ -2078,9 +2078,13 @@
       link.classList.add('is-tapped');
       setTimeout(() => link.classList.remove('is-tapped'), 420);
     }
+    folderScroll?.abort();
+    if (compactScreen.matches && event.detail > 0) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     section.focus({preventScroll: true});
     const inset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    folderScroll?.abort();
     const start = window.scrollY;
     const distance = section.getBoundingClientRect().top - inset;
     if (reducedMotion.matches) {
